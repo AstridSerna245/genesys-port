@@ -8,8 +8,11 @@ import { pipeline } from 'node:stream/promises';
 
 // Lista de URLs completas hacia las Agent Cards de cada agente A2A
 const AGENT_CARD_URLS = [
-  'http://127.0.0.1:3001/a2a/AZURE_Mejorar_HU/.well-known/agent-card.json',
-  'http://127.0.0.1:3001/a2a/AZURE_Disenar_Casos_de_Prueba/.well-known/agent-card.json',
+  'http://127.0.0.1:3001/a2a/JIRA_Refinamiento_HU/.well-known/agent-card.json',
+  'http://127.0.0.1:3001/a2a/JIRA_Diseno_de_Casos_de_Prueba/.well-known/agent-card.json',
+  'http://127.0.0.1:3001/a2a/JIRA_Plan_de_Pruebas/.well-known/agent-card.json',
+  'http://127.0.0.1:3001/a2a/Automatizar_Web_y_API/.well-known/agent-card.json',
+
   // Cuando tengas más agentes (en el mismo puerto o en otro), solo agregas aquí su URL
 ];
 

@@ -22,7 +22,7 @@ import {
 } from '@material-ui/core';
 import { fade, makeStyles } from '@material-ui/core/styles';
 import AndroidIcon from '@material-ui/icons/Android';
-import ChatBubbleOutlineIcon from '@material-ui/icons/ChatBubbleOutline';
+import AssignmentOutlinedIcon from '@material-ui/icons/AssignmentOutlined';
 import CheckCircleIcon from '@material-ui/icons/CheckCircle';
 import BuildOutlinedIcon from '@material-ui/icons/BuildOutlined';
 import SendIcon from '@material-ui/icons/Send';
@@ -313,7 +313,7 @@ export const ExampleComponent = () => {
           'message' in data.error &&
           typeof data.error.message === 'string'
             ? data.error.message
-            : `El chat devolvió HTTP ${res.status}.`;
+            : `La solicitud devolvió HTTP ${res.status}.`;
         throw new Error(detail);
       }
       await readChatStream(res, event => {
@@ -368,7 +368,7 @@ export const ExampleComponent = () => {
     <Page themeId="tool">
       <Header
         title="Agentes de calidad"
-        subtitle="Elige un agente y trabaja con él en una conversación"
+        subtitle="Selecciona un especialista de QA y consulta aquí sus acciones y resultados."
       />
       <Content>
         <Grid container spacing={3}>
@@ -493,7 +493,7 @@ export const ExampleComponent = () => {
               )}
               <Box mt={2}>
                 <Typography variant="caption" color="textSecondary">
-                  Al cambiar de agente se inicia una conversación nueva.
+                  Al cambiar de agente se inicia una nueva sesión de trabajo.
                 </Typography>
               </Box>
             </Paper>
@@ -505,15 +505,14 @@ export const ExampleComponent = () => {
               className={`${classes.panel} ${classes.chatPanel}`}
             >
               <Box display="flex" alignItems="center">
-                <ChatBubbleOutlineIcon className={classes.sectionIcon} />
+                <AssignmentOutlinedIcon className={classes.sectionIcon} />
                 <Box>
                   <Typography variant="h6">
-                    {selectedAgent
-                      ? `Chat con ${selectedAgent.name}`
-                      : 'Chat con el agente'}
+                    Área de trabajo
                   </Typography>
                   <Typography variant="body2" color="textSecondary">
-                    Comparte tu solicitud y sigue la conversación aquí.
+                    Envía solicitudes al agente y consulta aquí su progreso,
+                    operaciones y resultados.
                   </Typography>
                 </Box>
               </Box>
@@ -521,17 +520,17 @@ export const ExampleComponent = () => {
                 className={classes.conversation}
                 ref={conversationRef}
                 role="log"
-                aria-label="Conversación"
+                aria-label="Actividad del agente"
                 aria-live="polite"
               >
                 {messages.length === 0 && (
                   <Box className={classes.emptyState}>
-                    <ChatBubbleOutlineIcon className={classes.emptyIcon} />
+                    <AssignmentOutlinedIcon className={classes.emptyIcon} />
                     <Typography variant="subtitle1">
-                      Comienza una conversación
+                      Aún no hay actividad
                     </Typography>
                     <Typography variant="body2" color="textSecondary">
-                      Escribe tu solicitud para empezar.
+                      Indica qué necesitas que haga el agente.
                     </Typography>
                   </Box>
                 )}
@@ -609,8 +608,8 @@ export const ExampleComponent = () => {
               )}
               <form onSubmit={handleSend} className={classes.composer}>
                 <TextField
-                  placeholder="Escribe tu solicitud al agente..."
-                  inputProps={{ 'aria-label': 'Mensaje para el agente' }}
+                  placeholder="Indica qué necesitas que haga el agente..."
+                  inputProps={{ 'aria-label': 'Solicitud para el agente' }}
                   fullWidth
                   variant="outlined"
                   size="small"

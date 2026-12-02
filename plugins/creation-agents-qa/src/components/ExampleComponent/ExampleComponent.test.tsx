@@ -124,6 +124,10 @@ describe('ExampleComponent streaming chat', () => {
     );
     await screen.findByRole('button', { name: /Agente Mejorar HU/ });
     await screen.findByText('Mejora historias');
+    expect(
+      screen.getByRole('heading', { name: 'Área de trabajo' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/Chat con/)).not.toBeInTheDocument();
   }
 
   async function send(text: string) {
@@ -131,7 +135,9 @@ describe('ExampleComponent streaming chat', () => {
       expect(screen.getByRole('button', { name: 'Enviar' })).toBeEnabled(),
     );
     fireEvent.change(
-      screen.getByPlaceholderText('Escribe tu solicitud al agente...'),
+      screen.getByPlaceholderText(
+        'Indica qué necesitas que haga el agente...',
+      ),
       { target: { value: text } },
     );
     fireEvent.click(screen.getByRole('button', { name: 'Enviar' }));
